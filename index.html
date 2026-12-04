@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
 <header class="site-header">
@@ -24,33 +24,13 @@
   </div>
 </header>
 
-<main class="container">
-  <section class="hero">
+<section class="home-hero" aria-label="Introduction">
+  <canvas class="net-canvas" aria-hidden="true"></canvas>
+  <div class="container">
     <div>
-      <h1>Max Chalekson</h1>
-      <p class="keywords">Human–AI collaboration<span class="sep">·</span>Team science<span class="sep">·</span>Computational social science</p>
-      <p class="keywords">Multimodal ML<span class="sep">·</span>NLP<span class="sep">·</span>Data engineering</p>
-
-      <div class="bio">
-        <p class="lead">Researcher in computational social science, human-AI collaboration, and AI-assisted scientific discovery.</p>
-        <p>
-          <span class="bio-tag">Research</span>
-          I am a researcher at the Northwestern Institute on Complex Systems (NICO) at Northwestern University’s Kellogg School of Management, working with
-          <a class="link" href="https://eveyhuang.com/" target="_blank" rel="noopener noreferrer">Research Assistant Prof. Evey Huang</a>
-          and
-          <a class="link" href="https://www.kellogg.northwestern.edu/academics-research/faculty/uzzi_brian/" target="_blank" rel="noopener noreferrer">Prof. Brian Uzzi</a>
-          on how people and AI systems generate, develop, and evaluate ideas in collaborative settings.
-          My research combines large language models, multimodal data, network analysis, and computational methods to study team communication, creativity, and knowledge creation.
-          More broadly, I’m interested in how AI can help us understand human collaboration and participate meaningfully in scientific and creative processes.
-        </p>
-        <p>
-          <span class="bio-tag">Industry</span>
-          I also build data systems people rely on: most recently an auditable data platform for Northwestern Undergraduate Admissions that links 16 public sources across 34K+ U.S. high schools, with a dashboard for non-technical stakeholders.
-          I hold an MS in Data Science from Northwestern and a BS in Statistics and Data Science from UCLA.
-        </p>
-        <p class="muted">Outside of research, I’m usually bouldering, distance running, taking portraits, or cooking.</p>
-      </div>
-
+      <h1 class="hello">hi, I’m Max<span class="dot">.</span></h1>
+      <p class="typed-line">I’m a <span class="typed" data-words="researcher|data scientist|network thinker|builder of data systems">researcher</span></p>
+      <p class="hero-intro">I study how people and AI systems generate, develop, and evaluate ideas together, and I build the data pipelines and models that make that measurable.</p>
       <div class="contact-row">
         <a class="chip-link" href="mailto:mchalekson@gmail.com">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email
@@ -64,13 +44,129 @@
       </div>
     </div>
 
-    <div class="hero-photo">
-      <img class="portrait" src="assets/portrait.jpg" alt="Portrait of Max Chalekson" width="900" height="720" />
+    <div class="hero-card">
+      <img src="assets/portrait.jpg" alt="Portrait of Max Chalekson" width="900" height="720" />
+      <div>
+        <div class="rule"></div>
+        <p class="eyebrow-sm">Human–AI collaboration<br />Team science · Networks<br />Multimodal ML · Data engineering</p>
+        <p class="sig">Max Chalekson</p>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#about">Scroll</a>
+</section>
+
+<main class="container">
+  <section class="home-section reveal" id="about" aria-labelledby="about-h">
+    <div class="section-row"><h2 id="about-h">About</h2><span class="aside">Research · Industry</span></div>
+    <p class="lead" style="max-width: 60ch;">Researcher in computational social science, human-AI collaboration, and AI-assisted scientific discovery.</p>
+    <div class="bio-grid">
+      <div>
+        <h3>Research</h3>
+        <p>
+          I am a researcher at the Northwestern Institute on Complex Systems (NICO) at Northwestern University’s Kellogg School of Management, working with
+          <a class="link" href="https://eveyhuang.com/" target="_blank" rel="noopener noreferrer">Research Assistant Prof. Evey Huang</a>
+          and
+          <a class="link" href="https://www.kellogg.northwestern.edu/academics-research/faculty/uzzi_brian/" target="_blank" rel="noopener noreferrer">Prof. Brian Uzzi</a>
+          on how people and AI systems generate, develop, and evaluate ideas in collaborative settings.
+          My research combines large language models, multimodal data, network analysis, and computational methods to study team communication, creativity, and knowledge creation.
+          More broadly, I’m interested in how AI can help us understand human collaboration and participate meaningfully in scientific and creative processes.
+        </p>
+      </div>
+      <div>
+        <h3>Industry</h3>
+        <p>
+          I also build data systems people rely on: most recently an auditable data platform for Northwestern Undergraduate Admissions that links 16 public sources across 34K+ U.S. high schools, with a dashboard for non-technical stakeholders.
+          I hold an MS in Data Science from Northwestern and a BS in Statistics and Data Science from UCLA.
+        </p>
+        <p class="muted">Outside of research, I’m usually bouldering, distance running, taking portraits, or cooking.</p>
+      </div>
     </div>
   </section>
 
-  <section class="block" aria-labelledby="news-h">
-    <div class="block-head"><h2 id="news-h">News</h2></div>
+  <section class="home-section reveal" aria-labelledby="research-h">
+    <div class="section-row"><h2 id="research-h">Research</h2><span class="aside">Three questions I’m working on</span></div>
+    <div class="q-grid">
+      <a class="q-card" href="nico-convergence.html#scialog">
+        <div class="q-img"><img src="assets/projects/linkograph.svg" alt="" loading="lazy" /><h3 class="q-title">How do scientific teams form?</h3></div>
+        <p>Linkography and network analysis of Scialog breakout sessions, tracing how ideas and people connect before teams form and win funding.</p>
+        <span class="more">Read more →</span>
+      </a>
+      <a class="q-card" href="nico-convergence.html">
+        <div class="q-img fit-dark icons"><img src="assets/projects/nico-icons.png" alt="" loading="lazy" /><h3 class="q-title">Can multimodal AI measure collaboration?</h3></div>
+        <p>A pipeline that codes video, audio, and language from real team meetings at about $1 per hour of footage, checked against human coders.</p>
+        <span class="more">Read more →</span>
+      </a>
+      <a class="q-card" href="ALISSTAIR_project.html">
+        <div class="q-img"><img src="ALISSTAIR_photo.png" alt="" loading="lazy" /><h3 class="q-title">Can an LLM tutor teach at scale?</h3></div>
+        <p>ALISSTAIR, an LLM teaching assistant built into UCLA’s intro statistics course and used by 1,600+ students.</p>
+        <span class="more">Read more →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="home-section reveal" aria-labelledby="xp-h">
+    <div class="section-row"><h2 id="xp-h">Experience</h2><span class="aside"><a href="cv.html">Full CV →</a></span></div>
+    <div class="xp">
+      <div class="xp-tabs" role="tablist" aria-label="Experience">
+        <button role="tab" id="xp-t0" aria-controls="xp-p0" aria-selected="true">Kellogg / NICO</button>
+        <button role="tab" id="xp-t1" aria-controls="xp-p1" aria-selected="false" tabindex="-1">NU Admissions</button>
+        <button role="tab" id="xp-t2" aria-controls="xp-p2" aria-selected="false" tabindex="-1">UCLA Trustworthy AI</button>
+        <button role="tab" id="xp-t3" aria-controls="xp-p3" aria-selected="false" tabindex="-1">UCLA Statistics</button>
+        <button role="tab" id="xp-t4" aria-controls="xp-p4" aria-selected="false" tabindex="-1">Manhattan West</button>
+      </div>
+      <div>
+        <div class="xp-panel" role="tabpanel" id="xp-p0" aria-labelledby="xp-t0">
+          <h3>Research Specialist <span>@ Kellogg / NICO</span></h3>
+          <p class="xp-meta"><span>Jun 2025 – present</span><span>Evanston, IL</span></p>
+          <ul>
+            <li>Building a multimodal AI pipeline that quantifies behavior in scientific teams, replacing costly expert annotation.</li>
+            <li>Linkography and network analysis of team conversations; models linking early conversational patterns to outcomes reach AUC &gt; 0.85.</li>
+            <li>Human–AI annotation validation with Gemini and LLM-as-judge systems, raising coder agreement to 80–90%.</li>
+          </ul>
+        </div>
+        <div class="xp-panel" role="tabpanel" id="xp-p1" aria-labelledby="xp-t1" hidden>
+          <h3>Data Scientist Intern <span>@ Northwestern Admissions</span></h3>
+          <p class="xp-meta"><span>Jun – Aug 2026</span><span>Evanston, IL</span></p>
+          <ul>
+            <li>Dockerized Python/PostgreSQL ETL unifying 16 public sources across 34K+ high schools, with 79 automated tests.</li>
+            <li>Record linkage across NCES, CEEB, and OPE identifiers: rules resolved 88% of ambiguous pairs, an LLM adjudicated the rest.</li>
+            <li>A transparent curricular rigor index and a 7-page dashboard for admissions readers.</li>
+          </ul>
+          <p><a class="link" href="admissions-platform.html">Project page →</a></p>
+        </div>
+        <div class="xp-panel" role="tabpanel" id="xp-p2" aria-labelledby="xp-t2" hidden>
+          <h3>Research Assistant <span>@ Trustworthy AI Lab, UCLA</span></h3>
+          <p class="xp-meta"><span>Sep 2024 – Feb 2025</span><span>Los Angeles, CA</span></p>
+          <ul>
+            <li>Evaluation pipelines auditing multilingual LLMs for bias, drift, and fairness.</li>
+            <li>Bayesian time-series and causal inference to detect distribution shift and assess reliability.</li>
+            <li>LLM-as-judge safety assessments and reproducible evaluation protocols.</li>
+          </ul>
+        </div>
+        <div class="xp-panel" role="tabpanel" id="xp-p3" aria-labelledby="xp-t3" hidden>
+          <h3>Researcher &amp; TA <span>@ UCLA Statistics</span></h3>
+          <p class="xp-meta"><span>Dec 2022 – Dec 2024</span><span>Los Angeles, CA</span></p>
+          <ul>
+            <li>Directed research on ALISSTAIR, an LLM tutor deployed in STATS 10 to 1,600+ students.</li>
+            <li>Six quarters as an undergraduate TA for STATS 20 (Programming in R).</li>
+          </ul>
+          <p><a class="link" href="ALISSTAIR_project.html">ALISSTAIR →</a> &nbsp; <a class="link" href="stats20_project.html">STATS 20 →</a></p>
+        </div>
+        <div class="xp-panel" role="tabpanel" id="xp-p4" aria-labelledby="xp-t4" hidden>
+          <h3>Data Analyst Intern <span>@ Manhattan West</span></h3>
+          <p class="xp-meta"><span>Jun – Aug 2023</span><span>Los Angeles, CA</span></p>
+          <ul>
+            <li>Python + SQL ETL for 75K+ daily transactions, cutting anomaly-detection latency by 20%.</li>
+            <li>ARIMA/Prophet volatility forecasts and portfolio risk dashboards for daily reporting.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section reveal" aria-labelledby="news-h">
+    <div class="section-row"><h2 id="news-h">News</h2><span class="aside">Recent updates</span></div>
     <ul class="news">
       <li><time>Nov 2026</time><span>Co-authored paper <em>Measuring Catch and Toss and Its Impact on Entrepreneurial Pitching</em> submitted to <em>Organization Science</em>.</span></li>
       <li><time>Sep 2026</time><span>Started as a <strong>Research Specialist</strong> at Kellogg / NICO, continuing the multimodal team-science work.</span></li>
@@ -80,18 +176,9 @@
     </ul>
   </section>
 
-  <section class="block" aria-labelledby="work-h">
-    <div class="block-head"><h2 id="work-h">Selected work</h2><a href="projects.html">All projects →</a></div>
+  <section class="home-section reveal" aria-labelledby="built-h">
+    <div class="section-row"><h2 id="built-h">Things I’ve built</h2><span class="aside"><a href="projects.html">All projects →</a></span></div>
     <div class="grid">
-      <article class="card">
-        <div class="card-thumb fit-dark"><img src="nico-photo.png" alt="" loading="lazy" /></div>
-        <div class="card-body">
-          <span class="card-kind">Research</span>
-          <h3><a href="nico-convergence.html">Multimodal AI for team science</a></h3>
-          <p>A pipeline that codes video, audio, and language from real team meetings at about $1 per hour of footage.</p>
-          <div class="card-foot"><span class="tag">Multimodal LLMs</span><span class="tag">Python</span><span class="tag">Team science</span></div>
-        </div>
-      </article>
       <article class="card">
         <div class="card-thumb contain"><img src="assets/projects/rigor-v5_tiers.png" alt="" loading="lazy" /></div>
         <div class="card-body">
@@ -102,12 +189,21 @@
         </div>
       </article>
       <article class="card">
-        <div class="card-thumb"><img src="ALISSTAIR_photo.png" alt="" loading="lazy" /></div>
+        <div class="card-thumb contain"><img src="assets/projects/text-sbert-silhouette.png" alt="" loading="lazy" /></div>
         <div class="card-body">
-          <span class="card-kind">Research</span>
-          <h3><a href="ALISSTAIR_project.html">ALISSTAIR: an LLM stats tutor</a></h3>
-          <p>An LLM teaching assistant built into UCLA’s intro statistics course for 1,600+ students.</p>
-          <div class="card-foot"><span class="tag">LLMs</span><span class="tag">Education</span><span class="tag">Evaluation</span></div>
+          <span class="card-kind">Coursework · NLP</span>
+          <h3><a href="text-representations.html">Sparse vs. dense text representations</a></h3>
+          <p>TF-IDF, Doc2Vec, and Sentence-BERT compared on 200K short social-media posts.</p>
+          <div class="card-foot"><span class="tag">Sentence-BERT</span><span class="tag">LDA</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-thumb contain"><img src="assets/projects/youtube-feature-importance.png" alt="" loading="lazy" /></div>
+        <div class="card-body">
+          <span class="card-kind">Coursework · ML</span>
+          <h3><a href="youtube-virality.html">Predicting YouTube video virality</a></h3>
+          <p>API-enriched features and four models; a tuned random forest reached R² = 0.62.</p>
+          <div class="card-foot"><span class="tag">Random forest</span><span class="tag">YouTube API</span></div>
         </div>
       </article>
     </div>
@@ -120,5 +216,7 @@
     <span><a href="mailto:mchalekson@gmail.com">Email</a><a href="https://github.com/mchalekson" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/mchalekson/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
   </div>
 </footer>
+
+<script src="home.js"></script>
 </body>
 </html>
