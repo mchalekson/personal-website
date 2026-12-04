@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Detecting AI-generated images — Max Chalekson</title>
+  <meta name="description" content="Training CNNs to detect AI-generated images and testing whether detection generalizes to unseen generators and JPEG degradation." />
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="site-name" href="index.html">Max Chalekson</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="publications.html">Publications</a>
+      <a href="cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container narrow">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="projects.html">Projects</a> / AI-generated image detection</nav>
+  <article>
+    <header class="article-head">
+      <p class="label">Coursework · Northwestern MSDS 458 (Deep Learning)</p>
+      <h1>Can a CNN spot AI-generated images it wasn’t trained on?</h1>
+      <p class="lead">
+        Detectors for AI-generated images often look excellent on the generator they were trained on. I trained convolutional networks to tell real photos
+        from AI-generated ones, checked what they were actually looking at, and then tested whether that skill carries over to newer image generators
+        and to images degraded the way they are when shared online.
+      </p>
+      <dl class="meta">
+        <div><dt>Timeline</dt><dd>Summer 2026</dd></div>
+        <div><dt>Models</dt><dd>Shallow CNN (388K params) and deep CNN (4.7M)</dd></div>
+        <div><dt>Stack</dt><dd>PyTorch, Grad-CAM, scikit-learn</dd></div>
+      </dl>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><b>~96%</b><span>accuracy on the generator it was trained on</span></div>
+      <div class="stat"><b>~65%</b><span>on unseen generators (Flux.1, SD3)</span></div>
+      <div class="stat"><b>~55%</b><span>after JPEG compression, near chance</span></div>
+      <div class="stat"><b>20</b><span>training runs: 2 architectures × 5 seeds × 2 conditions</span></div>
+    </div>
+
+    <div class="prose">
+      <h2>Setup</h2>
+      <ul>
+        <li><strong>Training data:</strong> CIFAKE, 100K training and 20K test images: real photos versus Stable Diffusion 1.4 images.</li>
+        <li><strong>Unseen generators:</strong> Flux.1 and Stable Diffusion 3 images from GenImage++, paired with class-matched real ImageNet photos.</li>
+        <li><strong>Real-world degradation:</strong> the same images resized and re-compressed as JPEG (quality 50), mimicking a re-share on social media.</li>
+        <li><strong>Controls:</strong> every model was also trained on shuffled labels, and five seeds per setup tested stability.</li>
+      </ul>
+
+      <h2>Are the explanations real?</h2>
+      <p>
+        Grad-CAM heatmaps show where a model is looking, but they can be misleading. To check them, I compared models trained on real labels with models
+        trained on shuffled labels. Real-label models produced attributions that repeated across seeds (correlation about 0.4–0.6); shuffled-label models did not
+        (about 0.01–0.06). So the heatmaps reflect something the models genuinely learned.
+      </p>
+      <figure>
+        <img src="assets/projects/aidetect-fig3_gradcam_examples.png" alt="Grid of Grad-CAM heatmaps over real and fake example images. Real-label models show focused attributions; shuffled-label models show no gradient signal." loading="lazy" />
+        <figcaption>Grad-CAM overlays for real-label versus shuffled-label models.</figcaption>
+      </figure>
+
+      <h2>The generalization gap</h2>
+      <p>
+        Accuracy fell from about 96% on CIFAKE to about 65% on Flux.1 and SD3, and to about 55% once images were JPEG-compressed. Real photos were still
+        recognized well (75–95% recall); the failure was specifically in recognizing the new generators’ fakes as fake. The gap was nearly identical for two
+        architecturally different generators, so it isn’t a quirk of one model.
+      </p>
+      <figure>
+        <img src="assets/projects/aidetect-fig6_two_generator_comparison.png" alt="Bar chart of balanced accuracy: about 0.96 on CIFAKE, about 0.63 to 0.66 on clean Flux.1 and SD3, and about 0.55 to 0.57 after degradation, for both shallow and deep CNNs." loading="lazy" />
+        <figcaption>Balanced accuracy in-distribution, on two unseen generators, and after JPEG degradation.</figcaption>
+      </figure>
+
+      <h2>Frequency baseline</h2>
+      <p>
+        A classic frequency-domain detector built for GAN-era images reached about 78% on CIFAKE, roughly 18 points below the CNNs. I treated it as a test of
+        whether GAN-era artifacts carry over to diffusion images, not as a verdict on the CNNs.
+      </p>
+
+      <h2>Takeaway</h2>
+      <p>The networks learned a fingerprint of the generator they were trained on, not a general sense of what makes an image synthetic. Detection that looks solved in-distribution can fall apart as soon as the generator changes or the image is re-shared.</p>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Max Chalekson</span>
+    <span><a href="mailto:mchalekson@gmail.com">Email</a><a href="https://github.com/mchalekson" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/mchalekson/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+  </div>
+</footer>
+</body>
+</html>
