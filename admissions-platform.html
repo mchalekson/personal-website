@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admissions data platform — Max Chalekson</title>
+  <meta name="description" content="An auditable data platform and curricular rigor index for 34K+ U.S. high schools, built with Northwestern Undergraduate Admissions." />
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="site-name" href="index.html">Max Chalekson</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="publications.html">Publications</a>
+      <a href="cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container narrow">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="projects.html">Projects</a> / Admissions data platform</nav>
+  <article>
+    <header class="article-head">
+      <p class="label">Industry · Northwestern Undergraduate Admissions</p>
+      <h1>An auditable data platform for high-school context in admissions</h1>
+      <p class="lead">
+        When the College Board discontinued its Landscape tool, Northwestern’s admissions readers lost their standardized context on applicants’ high schools.
+        Our three-person team built an in-house replacement: a reproducible pipeline that links public data on every U.S. high school, scores curricular rigor,
+        and puts it in front of readers through a dashboard.
+      </p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Data Scientist Intern (MSDS capstone)</dd></div>
+        <div><dt>Timeline</dt><dd>Jun – Aug 2026</dd></div>
+        <div><dt>Team</dt><dd>3 people, with the admissions office as client</dd></div>
+        <div><dt>Stack</dt><dd>Python, PostgreSQL, Docker, Streamlit</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/mchalekson/498-capstone" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><b>34K+</b><span>U.S. high schools in the modeling dataset</span></div>
+      <div class="stat"><b>16</b><span>public data sources unified</span></div>
+      <div class="stat"><b>88%</b><span>of ambiguous matches resolved by rules</span></div>
+      <div class="stat"><b>79</b><span>automated tests</span></div>
+    </div>
+
+    <div class="prose">
+      <h2>The pipeline</h2>
+      <p>
+        A Dockerized Python and SQL ETL loads NCES, Census, CRDC, EDFacts, College Board, IB, and state data into PostgreSQL, cleans and links it,
+        and freezes a versioned modeling dataset with a full data dictionary. Every number in the written report traces back to a pinned freeze,
+        so results stay reproducible as sources update.
+      </p>
+      <figure>
+        <img src="assets/projects/rigor-pipeline.png" alt="Diagram of the ETL pipeline: seven source groups flow through cleaning and linking scripts into a frozen dataset of 34,392 schools, then into the rigor index and four analyses." loading="lazy" />
+        <figcaption>Sources → clean &amp; link → join &amp; freeze → rigor index → analysis.</figcaption>
+      </figure>
+
+      <h2>Linking schools across ID systems</h2>
+      <p>
+        The same school appears under different identifiers in NCES, College Board (CEEB), and OPE data. We linked them with a Fellegi–Sunter
+        accept / review / reject rule. Deterministic rules resolved 88% of the ambiguous pairs, an LLM adjudicated the rest,
+        and every match keeps an audit trail so a reader can see why two records were joined.
+      </p>
+
+      <h2>A transparent rigor index</h2>
+      <p>
+        There are no ground-truth labels for “curricular rigor,” so instead of a black-box classifier we built a transparent weighted composite:
+        standardized components for AP opportunity and performance, coursework, and test participation and performance, cut into five ordinal tiers
+        with Jenks natural breaks. We audited effective versus designed weights and tested how sensitive the tiers are to the cut-points.
+      </p>
+      <figure>
+        <img src="assets/projects/rigor-index_schematic.png" alt="Diagram of the rigor index: sub-features are z-scored into five weighted components, combined into a composite score, and cut into five tiers." loading="lazy" />
+        <figcaption>How the index is built, from raw sub-features to tiers.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/projects/rigor-v5_tiers.png" alt="Histogram of rigor scores for 22,869 schools with four Jenks cut-points dividing them into five tiers." loading="lazy" />
+        <figcaption>Rigor score distribution with the fitted Jenks cut-points.</figcaption>
+      </figure>
+
+      <h2>Checking it against equity</h2>
+      <p>
+        Because rigor indexes can quietly encode wealth, we checked: the index tracks socioeconomic ordering (ρ = −0.32 with child poverty).
+        We added an opportunity-adjusted score that surfaces five times more high-need schools that outperform their circumstances.
+      </p>
+
+      <h2>Delivery</h2>
+      <p>
+        A seven-page Streamlit dashboard gives non-technical admissions staff a live what-if weighting explorer, peer-group benchmarking,
+        and a lookup across 34K schools. It calls the pipeline’s own scoring functions, so the dashboard and the report always agree.
+      </p>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Max Chalekson</span>
+    <span><a href="mailto:mchalekson@gmail.com">Email</a><a href="https://github.com/mchalekson" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/mchalekson/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+  </div>
+</footer>
+</body>
+</html>

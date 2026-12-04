@@ -1,76 +1,134 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Projects — Max Chalekson</title>
-  <link rel="stylesheet" href="styles.css?v=final2">
+  <meta name="description" content="Research, industry, and course projects by Max Chalekson: multimodal AI for team science, an admissions data platform, LLM tutoring, NLP, and machine learning." />
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
-<header class="header">
-  <div class="navbar container">
-    <div class="brand"><span class="brand-badge">MC</span><small>Max Chalekson</small></div>
-
-    <nav class="navlinks">
-      <a href="index.html">Home</a>
-      <a class="active" href="projects.html">Projects</a>
+<header class="site-header">
+  <div class="container">
+    <a class="site-name" href="index.html">Max Chalekson</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
       <a href="publications.html">Publications</a>
+      <a href="cv.html">CV</a>
     </nav>
-
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span class="bars"><span></span></span>
-    </button>
-  </div>
-
-  <div id="mobile-menu" class="mobile-menu" hidden>
-    <div class="mobile-menu__sheet">
-      <div class="mobile-menu__card">
-        <nav class="mobile-menu__links">
-          <a href="index.html"><span>Home</span></a>
-          <a href="projects.html"><span>Projects</span></a>
-          <a href="publications.html"><span>Publications</span></a>
-        </nav>
-      </div>
-    </div>
   </div>
 </header>
 
 <main class="container">
-  <h1 class="headline" style="font-size:40px;margin:28px 0;">Projects</h1>
-
-  <h2 class="eyebrow" style="letter-spacing:.18em;margin:8px 0 12px">Current</h2>
-  <div class="grid">
-<a class="card" href="nico-convergence.html">
-  <div class="thumb">
-    <img src="nico-photo.png" alt="NICO convergence project thumbnail">
-  </div>
-  <h3>Multimodal Scientific Team Collaboration Research — NICO</h3>
-</a>
+  <div class="page-head">
+    <h1>Projects</h1>
+    <p>Research on how teams and AI systems work together, plus the data systems and models I’ve built along the way.</p>
   </div>
 
-  <h2 class="eyebrow" style="letter-spacing:.18em;margin:36px 0 12px">Previous</h2>
-  <div class="grid">
-    <a class="card" href="stats20_project.html">
-      <div class="thumb"><img src="stats20_photo.jpeg" alt="UCLA STATS 20 photo"></div>
-      <h3>Undergraduate TA — UCLA STATS 20</h3>
-    </a>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="research" aria-pressed="false">Research</button>
+    <button type="button" data-filter="industry" aria-pressed="false">Industry</button>
+    <button type="button" data-filter="course" aria-pressed="false">Coursework</button>
+    <button type="button" data-filter="teaching" aria-pressed="false">Teaching</button>
+  </div>
 
-    <a class="card" href="ALISSTAIR_project.html">
-<div class="thumb"><img src="ALISSTAIR_photo.png" alt="ALISSTAIR UI screenshot"></div>      <h3>ALISSTAIR Implementation — UCLA STATS 10</h3>
-    </a>
+  <div class="grid" id="project-grid">
+    <article class="card" data-kind="research">
+      <div class="card-thumb fit-dark"><img src="nico-photo.png" alt="" loading="lazy" /></div>
+      <div class="card-body">
+        <span class="card-kind">Research · NICO, 2025–now</span>
+        <h3><a href="nico-convergence.html">Multimodal AI for team science</a></h3>
+        <p>A pipeline that codes video, audio, and language from real team meetings at about $1 per hour of footage, benchmarked against expert human coders.</p>
+        <div class="card-foot"><span class="tag">Multimodal LLMs</span><span class="tag">Gemini</span><span class="tag">Python</span></div>
+      </div>
+    </article>
+
+    <article class="card" data-kind="industry">
+      <div class="card-thumb contain"><img src="assets/projects/rigor-v5_tiers.png" alt="" loading="lazy" /></div>
+      <div class="card-body">
+        <span class="card-kind">Industry · NU Admissions, 2026</span>
+        <h3><a href="admissions-platform.html">Admissions data platform &amp; rigor index</a></h3>
+        <p>Dockerized ETL linking 16 public sources across 34K+ U.S. high schools, a curricular rigor index, and a Streamlit dashboard.</p>
+        <div class="card-foot">
+          <span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">Streamlit</span>
+          <span class="card-links"><a href="https://github.com/mchalekson/498-capstone" target="_blank" rel="noopener noreferrer">Code</a></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-kind="research teaching">
+      <div class="card-thumb"><img src="ALISSTAIR_photo.png" alt="" loading="lazy" /></div>
+      <div class="card-body">
+        <span class="card-kind">Research · UCLA, 2024</span>
+        <h3><a href="ALISSTAIR_project.html">ALISSTAIR: an LLM stats tutor</a></h3>
+        <p>An LLM teaching assistant built into UCLA’s STATS 10 curriculum and used by 1,600+ students, with a mixed-methods evaluation.</p>
+        <div class="card-foot">
+          <span class="tag">LLMs</span><span class="tag">Prompt design</span><span class="tag">Evaluation</span>
+          <span class="card-links"><a href="https://chat.openai.com/g/g-QfDmRy9AB-alisstair-stats-10" target="_blank" rel="noopener noreferrer">Try it</a></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-kind="course">
+      <div class="card-thumb contain"><img src="assets/projects/text-sbert-silhouette.png" alt="" loading="lazy" /></div>
+      <div class="card-body">
+        <span class="card-kind">Coursework · NLP, 2026</span>
+        <h3><a href="text-representations.html">Sparse vs. dense text representations</a></h3>
+        <p>TF-IDF, Doc2Vec, and Sentence-BERT compared for clustering and topics on 200K short social-media posts.</p>
+        <div class="card-foot">
+          <span class="tag">Sentence-BERT</span><span class="tag">LDA</span><span class="tag">scikit-learn</span>
+          <span class="card-links"><a href="https://github.com/mchalekson/453-final-project" target="_blank" rel="noopener noreferrer">Code</a></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-kind="course">
+      <div class="card-thumb contain"><img src="assets/projects/youtube-feature-importance.png" alt="" loading="lazy" /></div>
+      <div class="card-body">
+        <span class="card-kind">Coursework · ML, 2026</span>
+        <h3><a href="youtube-virality.html">Predicting YouTube video virality</a></h3>
+        <p>API-enriched features and four regression models; a tuned random forest reached R² = 0.62 on log views.</p>
+        <div class="card-foot">
+          <span class="tag">Random forest</span><span class="tag">YouTube API</span><span class="tag">pandas</span>
+          <span class="card-links"><a href="https://github.com/mchalekson/422-final-project" target="_blank" rel="noopener noreferrer">Code</a></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-kind="teaching">
+      <div class="card-thumb"><img src="stats20_photo.jpeg" alt="" loading="lazy" /></div>
+      <div class="card-body">
+        <span class="card-kind">Teaching · UCLA, 2022–2024</span>
+        <h3><a href="stats20_project.html">Undergraduate TA, STATS 20</a></h3>
+        <p>Six quarters teaching R programming: discussion sections, office hours, exam review, and course materials.</p>
+        <div class="card-foot"><span class="tag">R</span><span class="tag">Teaching</span></div>
+      </div>
+    </article>
   </div>
 </main>
 
-<footer class="footer"><div class="container">© 2026 Max Chalekson</div></footer>
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Max Chalekson</span>
+    <span><a href="mailto:mchalekson@gmail.com">Email</a><a href="https://github.com/mchalekson" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/mchalekson/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+  </div>
+</footer>
 
 <script>
 (() => {
-  const btn = document.querySelector('.menu-toggle'); const panel = document.getElementById('mobile-menu');
-  if (!btn || !panel) return;
-  const open = () => { document.body.classList.add('menu-open'); panel.hidden=false; btn.setAttribute('aria-expanded','true'); };
-  const close = () => { document.body.classList.remove('menu-open'); panel.hidden=true; btn.setAttribute('aria-expanded','false'); };
-  btn.addEventListener('click', () => btn.getAttribute('aria-expanded')==='true'?close():open());
-  panel.addEventListener('click', e => { if (e.target.closest('a')) close(); });
-  window.addEventListener('keydown', e => { if (e.key==='Escape') close(); });
+  const buttons = document.querySelectorAll('.filters button');
+  const cards = document.querySelectorAll('#project-grid .card');
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    cards.forEach(c => { c.hidden = f !== 'all' && !c.dataset.kind.split(' ').includes(f); });
+  }));
 })();
 </script>
 </body>

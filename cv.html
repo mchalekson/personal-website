@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CV — Max Chalekson</title>
+  <meta name="description" content="Curriculum vitae of Max Chalekson: research, industry, and teaching experience in data science and computational social science." />
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="site-name" href="index.html">Max Chalekson</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="publications.html">Publications</a>
+      <a href="cv.html" aria-current="page">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container narrow">
+  <div class="page-head">
+    <h1>CV</h1>
+    <p>Research and industry experience in one place. Publications and talks are on the <a class="link" href="publications.html">publications page</a>.</p>
+  </div>
+
+  <section class="cv-section">
+    <h2>Research experience</h2>
+    <div class="cv-item">
+      <div class="cv-when">Jun 2025 – now</div>
+      <div>
+        <h3>Research Specialist <span class="muted">(Graduate Researcher, Jun 2025 – Sep 2026)</span></h3>
+        <p class="cv-org">Northwestern Institute on Complex Systems (NICO), Kellogg School of Management · Evanston, IL</p>
+        <p>Building a multimodal AI pipeline to quantify behavioral dynamics in scientific teams, replacing costly expert annotation workflows.</p>
+        <ul>
+          <li>Modeled multimodal meeting data (video, audio, transcripts) to study team behavior and idea evolution; extracted temporal features explaining 70%+ variance in role prediction.</li>
+          <li>Built logistic and time-series models linking early conversational patterns to outcomes; achieved AUC &gt; 0.85 on facilitator, team membership, and funding classifications.</li>
+          <li>Developed human–AI annotation validation using Gemini and LLM-as-judge systems, raising coder agreement to 80–90% and identifying systematic codebook gaps.</li>
+          <li>Finalist (top 10% of 250+ proposals) in the AI for Organizations Grand Challenge (Google DeepMind &amp; Stanford HAI, 2025).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-item">
+      <div class="cv-when">Sep 2024 – Feb 2025</div>
+      <div>
+        <h3>Research Assistant</h3>
+        <p class="cv-org">Guang Cheng’s Trustworthy AI Lab, UCLA · Los Angeles, CA</p>
+        <p>Developed large-scale evaluation infrastructure to audit experimental AI agents for bias, drift, and reliability across multilingual tasks.</p>
+        <ul>
+          <li>Built evaluation pipelines auditing multilingual LLMs for bias, drift, and fairness in structured and unstructured data.</li>
+          <li>Applied Bayesian time-series and causal inference to detect distribution shifts and evaluate model reliability.</li>
+          <li>Contributed to LLM-as-judge safety assessments and reproducible evaluation protocols.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-item">
+      <div class="cv-when">May 2024 – Dec 2024</div>
+      <div>
+        <h3>Directed Research: ALISSTAIR</h3>
+        <p class="cv-org">UCLA Statistics (STATS 199) · Advisor: Dr. Thomas Maierhofer</p>
+        <ul>
+          <li>Integrated ALISSTAIR, an LLM tutor, into the STATS 10 curriculum to improve conceptual understanding and R proficiency.</li>
+          <li>Redesigned computer labs with real-world datasets and AI-assisted instruction; developed prompt-engineering modules.</li>
+          <li>Led a mixed-methods evaluation and reproducibility workflows; deployed to over 1,600 students. <a class="link" href="ALISSTAIR_project.html">Project page</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section">
+    <h2>Industry experience</h2>
+    <div class="cv-item">
+      <div class="cv-when">Jun 2026 – Aug 2026</div>
+      <div>
+        <h3>Data Scientist Intern</h3>
+        <p class="cv-org">Northwestern University, Undergraduate Admissions &amp; Enrollment · Evanston, IL</p>
+        <p>Designed and built an in-house, auditable data platform giving admissions readers standardized context on U.S. high schools after the College Board discontinued its Landscape tool; 3-person team.</p>
+        <ul>
+          <li>Built a Dockerized Python/SQL (PostgreSQL) ETL unifying 16 public data sources into versioned datasets covering 34K+ high schools and 45K+ records, backed by 79 automated tests and a full data dictionary.</li>
+          <li>Linked schools across NCES, CEEB, and OPE identifiers with a Fellegi–Sunter accept/review/reject rule; deterministic rules resolved 88% of ambiguous pairs and an LLM adjudicated the rest, with an audit trail on every match.</li>
+          <li>Designed a 9-component curricular rigor index tiered by Jenks natural breaks, with weight audits and cut-point sensitivity tests.</li>
+          <li>Shipped a 7-page Streamlit dashboard for non-technical admissions stakeholders. <a class="link" href="admissions-platform.html">Project page</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-item">
+      <div class="cv-when">Jun 2023 – Aug 2023</div>
+      <div>
+        <h3>Data Analyst Intern, Predictive Risk &amp; Portfolio Monitoring</h3>
+        <p class="cv-org">Manhattan West · Los Angeles, CA</p>
+        <ul>
+          <li>Automated Python + SQL ETL pipelines for 75K+ daily transactions, reducing anomaly-detection latency by 20%.</li>
+          <li>Built ARIMA/Prophet volatility forecasts and portfolio risk dashboards used in daily reporting.</li>
+          <li>Produced Power BI visualizations enabling real-time cross-asset monitoring for senior leadership.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section">
+    <h2>Teaching</h2>
+    <div class="cv-item">
+      <div class="cv-when">Dec 2022 – Dec 2024</div>
+      <div>
+        <h3>Undergraduate Teaching Assistant, STATS 20 (Programming in R)</h3>
+        <p class="cv-org">UCLA Statistics · 6 quarters</p>
+        <ul>
+          <li>Supported 320+ students per term through discussion sections, office hours, and exam review.</li>
+          <li>Designed practice problems, review materials, and grading workflows; refined instruction with faculty using student performance data.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section">
+    <h2>Education</h2>
+    <div class="cv-item">
+      <div class="cv-when">2025 – 2026</div>
+      <div>
+        <h3>MS in Data Science</h3>
+        <p class="cv-org">Northwestern University</p>
+      </div>
+    </div>
+    <div class="cv-item">
+      <div class="cv-when">2021 – 2025</div>
+      <div>
+        <h3>BS in Statistics and Data Science</h3>
+        <p class="cv-org">University of California, Los Angeles</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Programming</dt><dd>Python, R, SQL, C++, Bash, Git</dd>
+      <dt>Machine learning</dt><dd>PyTorch, Transformers, Hugging Face, scikit-learn, XGBoost, MLflow</dd>
+      <dt>Data engineering</dt><dd>pandas, NumPy, Spark, PostgreSQL, Docker, ETL pipelines, record linkage</dd>
+      <dt>Infrastructure</dt><dd>Linux, Jenkins, CI/CD, Tableau, Power BI, Streamlit, Jupyter</dd>
+      <dt>Research areas</dt><dd>Human–AI collaboration, multimodal modeling, algorithmic fairness, interpretability, computational social science</dd>
+    </dl>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Max Chalekson</span>
+    <span><a href="mailto:mchalekson@gmail.com">Email</a><a href="https://github.com/mchalekson" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/mchalekson/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+  </div>
+</footer>
+</body>
+</html>

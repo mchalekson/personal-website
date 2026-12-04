@@ -1,73 +1,74 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ALISSTAIR — UCLA STATS 10</title>
-  <link rel="stylesheet" href="styles.css?v=final2">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ALISSTAIR — Max Chalekson</title>
+  <meta name="description" content="ALISSTAIR, an LLM tutor integrated into UCLA's introductory statistics course." />
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
-<header class="header">
-  <div class="navbar container">
-    <div class="brand"><span class="brand-badge">MC</span><small>Max Chalekson</small></div>
-
-    <nav class="navlinks">
-      <a href="index.html">Home</a>
-      <a href="projects.html">Projects</a>
+<header class="site-header">
+  <div class="container">
+    <a class="site-name" href="index.html">Max Chalekson</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
       <a href="publications.html">Publications</a>
+      <a href="cv.html">CV</a>
     </nav>
-
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span class="bars"><span></span></span>
-    </button>
-  </div>
-
-  <div id="mobile-menu" class="mobile-menu" hidden>
-    <div class="mobile-menu__sheet">
-      <div class="mobile-menu__card">
-        <nav class="mobile-menu__links">
-          <a href="index.html"><span>Home</span></a>
-          <a href="projects.html"><span>Projects</span></a>
-          <a href="publications.html"><span>Publications</span></a>
-        </nav>
-      </div>
-    </div>
   </div>
 </header>
 
 <main class="container narrow">
-  <nav class="breadcrumbs"><a href="projects.html">Projects</a> <span>/</span> ALISSTAIR — UCLA STATS 10</nav>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="projects.html">Projects</a> / ALISSTAIR</nav>
+  <article>
+    <header class="article-head">
+      <p class="label">Research · UCLA Statistics</p>
+      <h1>ALISSTAIR: an LLM tutor for intro statistics</h1>
+      <p class="lead">
+        In collaboration with <strong>Dr. Thomas Maierhofer</strong>, <strong>Isiash Mireles</strong> and <strong>Cooper Lee</strong>, ALISSTAIR is an LLM designed to support introductory statistics learners,
+        with emphasis on clarity, step‑by‑step feedback, and lightweight evaluation.
+      </p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Directed research (STATS 199)</dd></div>
+        <div><dt>Timeline</dt><dd>May – Dec 2024</dd></div>
+        <div><dt>Course</dt><dd>UCLA STATS 10</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn primary" href="https://chat.openai.com/g/g-QfDmRy9AB-alisstair-stats-10" target="_blank" rel="noopener noreferrer">Try ALISSTAIR</a>
+        <a class="btn" href="publications.html">Talks</a>
+      </div>
+    </header>
 
-  <article class="project-article">
-    <figure class="project-hero">
-      <img src="ALISSTAIR_photo.png" alt="ALISSTAIR UI screenshot">
-    </figure>
+    <figure><img src="ALISSTAIR_photo.png" alt="ALISSTAIR chat interface" /></figure>
 
-    <h1>ALISSTAIR — UCLA STATS 10</h1>
-    <p class="lead">
-      In collaboration with <strong>Dr. Thomas Maierhofer</strong>, <strong>Isiash Mireles</strong> and <strong>Cooper Lee</strong>, ALISSTAIR is an LLM designed to support introductory statistics learners, 
-      with emphasis on clarity, step‑by‑step feedback, and lightweight evaluation.
-    </p>
+    <div class="prose">
+      <h2>The problem</h2>
+      <p>One-on-one help doesn’t scale in a statistics course with hundreds of students per term. ALISSTAIR puts an LLM tutor inside the course itself, so students get personalized, step-by-step feedback on concepts and R code when they need it.</p>
 
-    <p>
-      <a class="btn btn--solid" href="https://chat.openai.com/g/g-QfDmRy9AB-alisstair-stats-10" target="_blank" rel="noopener">
-        Try ALISSTAIR
-      </a>
-    </p>
+      <h2>What I did</h2>
+      <ul>
+        <li>Integrated ALISSTAIR into the STATS 10 curriculum to improve conceptual understanding and R proficiency.</li>
+        <li>Redesigned computer labs around real-world datasets and AI-assisted instruction, and developed prompt-engineering modules.</li>
+        <li>Led a mixed-methods evaluation (student interaction analysis and rubric-based assessment) with reproducible workflows.</li>
+      </ul>
+
+      <h2>Reach</h2>
+      <p>ALISSTAIR was deployed in STATS 10 to over <strong>1,600 students</strong>, and the team presented it at the Texas State University Statistics Seminar (2024) and UCLA’s <em>Exploring Your Universe</em> (2025).</p>
+    </div>
   </article>
 </main>
 
-<footer class="footer"><div class="container">© 2026 Max Chalekson</div></footer>
-
-<script>
-(() => {
-  const btn = document.querySelector('.menu-toggle'); const panel = document.getElementById('mobile-menu');
-  if (!btn || !panel) return;
-  const open = () => { document.body.classList.add('menu-open'); panel.hidden=false; btn.setAttribute('aria-expanded','true'); };
-  const close = () => { document.body.classList.remove('menu-open'); panel.hidden=true; btn.setAttribute('aria-expanded','false'); };
-  btn.addEventListener('click', () => btn.getAttribute('aria-expanded')==='true'?close():open());
-  panel.addEventListener('click', e => { if (e.target.closest('a')) close(); });
-  window.addEventListener('keydown', e => { if (e.key==='Escape') close(); });
-})();
-</script>
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Max Chalekson</span>
+    <span><a href="mailto:mchalekson@gmail.com">Email</a><a href="https://github.com/mchalekson" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/mchalekson/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+  </div>
+</footer>
 </body>
 </html>

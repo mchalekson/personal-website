@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Predicting YouTube virality — Max Chalekson</title>
+  <meta name="description" content="Predicting YouTube video views from creator, content, technical, and thumbnail features." />
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="site-name" href="index.html">Max Chalekson</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="publications.html">Publications</a>
+      <a href="cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container narrow">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="projects.html">Projects</a> / YouTube virality</nav>
+  <article>
+    <header class="article-head">
+      <p class="label">Coursework · Northwestern MSDS 422 (Machine Learning)</p>
+      <h1>Predicting YouTube video virality</h1>
+      <p class="lead">
+        Can you predict how many views a video will get from its content, creator, and technical attributes? We enriched a YouTube dataset through the
+        YouTube Data API, engineered creator, content, and thumbnail features, and compared four regression models on log views.
+      </p>
+      <dl class="meta">
+        <div><dt>Team</dt><dd>Selin Altiparmak, Max Chalekson, Eddie Deng</dd></div>
+        <div><dt>Timeline</dt><dd>Winter 2026</dd></div>
+        <div><dt>Stack</dt><dd>pandas, scikit-learn, YouTube Data API</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/mchalekson/422-final-project" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><b>0.62</b><span>R² of the tuned random forest</span></div>
+      <div class="stat"><b>1.51</b><span>RMSE on log(1 + views)</span></div>
+      <div class="stat"><b>4</b><span>models compared</span></div>
+    </div>
+
+    <div class="prose">
+      <h2>Features</h2>
+      <ul>
+        <li><strong>Creator:</strong> subscriber count, channel views, channel age, upload history.</li>
+        <li><strong>Content:</strong> title, description, hashtags, category.</li>
+        <li><strong>Technical:</strong> duration, bitrate, resolution, frame rate, codec.</li>
+        <li><strong>Thumbnail:</strong> brightness and colorfulness as visual proxies.</li>
+      </ul>
+
+      <h2>Results</h2>
+      <p>
+        We compared Elastic Net, k-nearest neighbors, a multi-layer perceptron, and a random forest. The tuned random forest was strongest
+        (RMSE ≈ 1.51, R² ≈ 0.62). Creator reach dominated: channel views, average channel views, and subscriber count carried most of the signal,
+        well ahead of anything about the video itself.
+      </p>
+      <figure>
+        <img src="assets/projects/youtube-feature-importance.png" alt="Bar chart of the top 15 random forest feature importances; channel view count, channel average views, and subscriber count are far ahead of the rest." loading="lazy" />
+        <figcaption>Top 15 feature importances from the random forest.</figcaption>
+      </figure>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Max Chalekson</span>
+    <span><a href="mailto:mchalekson@gmail.com">Email</a><a href="https://github.com/mchalekson" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/mchalekson/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+  </div>
+</footer>
+</body>
+</html>

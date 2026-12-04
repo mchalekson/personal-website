@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sparse vs. dense text representations — Max Chalekson</title>
+  <meta name="description" content="Comparing TF-IDF, Doc2Vec, and Sentence-BERT for unsupervised structure in short social-media text." />
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="site-name" href="index.html">Max Chalekson</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="publications.html">Publications</a>
+      <a href="cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container narrow">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="projects.html">Projects</a> / Text representations</nav>
+  <article>
+    <header class="article-head">
+      <p class="label">Coursework · Northwestern MSDS 453 (NLP)</p>
+      <h1>Sparse vs. dense representations for short social-media text</h1>
+      <p class="lead">
+        Do pretrained sentence embeddings find richer unsupervised structure in short posts than bag-of-words, and is the extra compute worth it?
+        I compared TF-IDF, Doc2Vec, and Sentence-BERT under matched conditions on two corpora.
+      </p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Solo project</dd></div>
+        <div><dt>Timeline</dt><dd>Spring 2026</dd></div>
+        <div><dt>Stack</dt><dd>scikit-learn, Gensim, sentence-transformers</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/mchalekson/453-final-project" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
+      </div>
+    </header>
+
+    <div class="prose">
+      <h2>Setup</h2>
+      <ul>
+        <li><strong>Sentiment140:</strong> about 100K tweets with binary sentiment labels, so clustering can be scored against ground truth.</li>
+        <li><strong>Bluesky:</strong> about 100K unlabeled English posts from a 7.8M-post corpus, as a contemporary, exploratory test.</li>
+        <li>K-means on each representation with k chosen by silhouette; LDA topics with T chosen by C<sub>v</sub> coherence; VADER as a no-training sentiment baseline.</li>
+      </ul>
+
+      <figure>
+        <img src="assets/projects/text-sbert-silhouette.png" alt="Two line charts of silhouette score versus k for Sentence-BERT clusters on Sentiment140 and Bluesky; all scores are below 0.025." loading="lazy" />
+        <figcaption>Sentence-BERT silhouette scores stay near zero for every k on both corpora.</figcaption>
+      </figure>
+
+      <h2>Findings</h2>
+      <div class="table-wrap">
+        <table class="simple">
+          <thead><tr><th>Representation</th><th>Best silhouette (S140 / Bluesky)</th><th>ARI vs. sentiment</th></tr></thead>
+          <tbody>
+            <tr><td>TF-IDF</td><td>0.007 / 0.008</td><td>0.01</td></tr>
+            <tr><td>Doc2Vec</td><td>0.034 / 0.037 (k = 2 only)</td><td>0.00</td></tr>
+            <tr><td>Sentence-BERT</td><td>0.019 / 0.023</td><td>0.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>No representation recovers the sentiment partition through unsupervised clustering; short, noisy posts resist it.</li>
+        <li>Dense embeddings beat TF-IDF only slightly, which matters little when ARI is about zero across the board.</li>
+        <li>LDA coherence tracked corpus diversity (0.62 on Bluesky vs. 0.49 on Sentiment140), not representation quality.</li>
+        <li>VADER, with no training at all, reached F1 = 0.75 on binary sentiment, a bar clustering never approached.</li>
+      </ul>
+
+      <h2>Takeaway</h2>
+      <p>For this kind of text, the overhead of dense embeddings is hard to justify for unsupervised sentiment discovery. A cheap lexicon baseline is the honest benchmark to beat.</p>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Max Chalekson</span>
+    <span><a href="mailto:mchalekson@gmail.com">Email</a><a href="https://github.com/mchalekson" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/mchalekson/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+  </div>
+</footer>
+</body>
+</html>

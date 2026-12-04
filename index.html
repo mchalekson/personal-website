@@ -4,136 +4,122 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Max Chalekson</title>
-  <meta name="description" content="Max Chalekson — researcher in computational social science, human-AI collaboration, and AI-assisted scientific discovery at the Northwestern Institute on Complex Systems (NICO)." />
-  <link rel="stylesheet" href="styles.css?v=final2" />
+  <meta name="description" content="Max Chalekson — researcher and data scientist working on human-AI collaboration, multimodal AI, and team science at the Northwestern Institute on Complex Systems (NICO), Kellogg School of Management." />
   <link rel="icon" href="assets/favicon.svg" />
-
-  <!-- underline advisor links -->
-  <style>
-    .advisor-link {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .advisor-link:hover {
-      opacity: 0.85;
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
-<header class="header">
-  <div class="navbar container">
-    <div class="brand"><span class="brand-badge">MC</span><small>Max Chalekson</small></div>
-
-    <!-- Desktop nav -->
-    <nav class="navlinks">
-      <a class="active" href="index.html">Home</a>
+<header class="site-header">
+  <div class="container">
+    <a class="site-name" href="index.html">Max Chalekson</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">About</a>
       <a href="projects.html">Projects</a>
       <a href="publications.html">Publications</a>
+      <a href="cv.html">CV</a>
     </nav>
-
-    <!-- Mobile hamburger -->
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span class="bars"><span></span></span>
-    </button>
-  </div>
-
-  <!-- Mobile sheet -->
-  <div id="mobile-menu" class="mobile-menu" hidden>
-    <div class="mobile-menu__sheet">
-      <div class="mobile-menu__card">
-        <nav class="mobile-menu__links">
-          <a href="index.html"><span>Home</span></a>
-          <a href="projects.html"><span>Projects</span></a>
-          <a href="publications.html"><span>Publications</span></a>
-        </nav>
-      </div>
-    </div>
   </div>
 </header>
 
-<section class="hero-split">
-  <div class="hero-left">
-    <p class="eyebrow">hi, i’m</p>
-    <h1 class="headline"><span class="highlight">Max Chalekson</span></h1>
-    <p class="hero-subtitle">Researcher in computational social science, human-AI collaboration, and AI-assisted scientific discovery.</p>
-
-    <p class="dek">
-      I am a researcher at the Northwestern Institute on Complex Systems (NICO) at Northwestern University’s Kellogg School of Management, working with
-      <a href="https://eveyhuang.com/" target="_blank" rel="noopener noreferrer" class="advisor-link">Research Assistant Prof. Evey Huang</a>
-      and
-      <a href="https://www.kellogg.northwestern.edu/academics-research/faculty/uzzi_brian/" target="_blank" rel="noopener noreferrer" class="advisor-link">Prof. Brian Uzzi</a>
-      on how people and AI systems generate, develop, and evaluate ideas in collaborative settings.
-    </p>
-
-    <p class="dek">
-      My research combines large language models, multimodal data, network analysis, and computational methods to study team communication, creativity, and knowledge creation. More broadly, I’m interested in how AI can help us understand human collaboration and participate meaningfully in scientific and creative processes.
-    </p>
-
-    <p class="dek hero-note">
-      Outside of research, I’m usually bouldering, distance running, taking portraits, or cooking.
-    </p>
-
-    <div class="actions">
-      <a class="btn btn--solid" href="projects.html">See projects</a>
-      <a class="btn btn--outline" href="publications.html">Publications</a>
-    </div>
-    <div class="actions actions--secondary">
-      <a class="btn btn--ghost" href="mailto:mchalekson@gmail.com">Email</a>
-      <a class="btn btn--ghost" href="https://github.com/mchalekson" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a class="btn btn--ghost" href="https://linkedin.com/in/mchalekson/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    </div>
-  </div>
-
-  <div class="hero-right">
-    <div class="hero-garden hero-garden--top" aria-hidden="true"></div>
-    <div class="hero-garden hero-garden--mid" aria-hidden="true"></div>
-    <div class="hero-garden hero-garden--path" aria-hidden="true"></div>
-    <div class="hero-portrait-wrap">
-      <figure class="hero-portrait-card">
-        <img src="profile_pic.jpeg" alt="Portrait of Max Chalekson" class="hero-portrait" />
-        <figcaption class="hero-portrait-caption">
-          <p class="hero-portrait-name">Max Chalekson</p>
-        </figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
 <main class="container">
-  <!-- Featured Projects -->
-  <section aria-labelledby="projects-preview">
-    <h2 id="projects-preview" class="eyebrow" style="letter-spacing:.18em;margin:0 0 12px">Featured</h2>
-    <div class="grid">
-      <a class="card" href="nico-convergence.html">
-        <div class="thumb">
-          <img src="nico-photo.png" alt="NICO convergence project thumbnail">
-        </div>
-        <h3>Multimodal Scientific Team Collaboration Research — NICO</h3>
-      </a>
+  <section class="hero">
+    <div>
+      <h1>Max Chalekson</h1>
+      <p class="keywords">Human–AI collaboration<span class="sep">·</span>Team science<span class="sep">·</span>Computational social science</p>
+      <p class="keywords">Multimodal ML<span class="sep">·</span>NLP<span class="sep">·</span>Data engineering</p>
 
-      <a class="card" href="ALISSTAIR_project.html">
-        <div class="thumb">
-          <img src="ALISSTAIR_photo.png" alt="ALISSTAIR project screenshot" />
+      <div class="bio">
+        <p class="lead">Researcher in computational social science, human-AI collaboration, and AI-assisted scientific discovery.</p>
+        <p>
+          <span class="bio-tag">Research</span>
+          I am a researcher at the Northwestern Institute on Complex Systems (NICO) at Northwestern University’s Kellogg School of Management, working with
+          <a class="link" href="https://eveyhuang.com/" target="_blank" rel="noopener noreferrer">Research Assistant Prof. Evey Huang</a>
+          and
+          <a class="link" href="https://www.kellogg.northwestern.edu/academics-research/faculty/uzzi_brian/" target="_blank" rel="noopener noreferrer">Prof. Brian Uzzi</a>
+          on how people and AI systems generate, develop, and evaluate ideas in collaborative settings.
+          My research combines large language models, multimodal data, network analysis, and computational methods to study team communication, creativity, and knowledge creation.
+          More broadly, I’m interested in how AI can help us understand human collaboration and participate meaningfully in scientific and creative processes.
+        </p>
+        <p>
+          <span class="bio-tag">Industry</span>
+          I also build data systems people rely on: most recently an auditable data platform for Northwestern Undergraduate Admissions that links 16 public sources across 34K+ U.S. high schools, with a Streamlit dashboard for non-technical stakeholders.
+          I hold an MS in Data Science from Northwestern and a BS in Statistics and Data Science from UCLA.
+        </p>
+        <p class="muted">Outside of research, I’m usually bouldering, distance running, taking portraits, or cooking.</p>
+      </div>
+
+      <div class="contact-row">
+        <a class="chip-link" href="mailto:mchalekson@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email
+        </a>
+        <a class="chip-link" href="https://github.com/mchalekson" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub
+        </a>
+        <a class="chip-link" href="https://linkedin.com/in/mchalekson/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.25H3V9.75Zm6.5 0h3.83v1.54h.05c.53-1.01 1.84-2.07 3.79-2.07 4.05 0 4.8 2.67 4.8 6.14V21h-4v-5.07c0-1.21-.02-2.77-1.69-2.77-1.69 0-1.95 1.32-1.95 2.68V21h-4V9.75Z"/></svg>LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <img class="portrait" src="assets/portrait.jpg" alt="Portrait of Max Chalekson" width="900" height="720" />
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="news-h">
+    <div class="block-head"><h2 id="news-h">News</h2></div>
+    <ul class="news">
+      <li><time>Sep 2026</time><span>Started as a <strong>Research Specialist</strong> at Kellogg / NICO, continuing the multimodal team-science work.</span></li>
+      <li><time>Aug 2026</time><span>Shipped an <a class="link" href="admissions-platform.html">auditable high-school data platform</a> with Northwestern Undergraduate Admissions.</span></li>
+      <li><time>2026</time><span>Co-authored paper <em>Measuring Catch and Toss and Its Impact on Entrepreneurial Pitching</em> submitted to <em>Organization Science</em>.</span></li>
+      <li><time>Nov 2025</time><span>Public lecture on ALISSTAIR at <em>Exploring Your Universe</em>, UCLA.</span></li>
+      <li><time>2025</time><span>Finalist (top 10% of 250+ proposals) in the <strong>AI for Organizations Grand Challenge</strong> from Google DeepMind and Stanford HAI.</span></li>
+      <li><time>Oct 2024</time><span>Invited talk on ALISSTAIR at the Texas State University Statistics Seminar.</span></li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="work-h">
+    <div class="block-head"><h2 id="work-h">Selected work</h2><a href="projects.html">All projects →</a></div>
+    <div class="grid">
+      <article class="card">
+        <div class="card-thumb fit-dark"><img src="nico-photo.png" alt="" loading="lazy" /></div>
+        <div class="card-body">
+          <span class="card-kind">Research</span>
+          <h3><a href="nico-convergence.html">Multimodal AI for team science</a></h3>
+          <p>A pipeline that codes video, audio, and language from real team meetings at about $1 per hour of footage.</p>
+          <div class="card-foot"><span class="tag">Multimodal LLMs</span><span class="tag">Python</span><span class="tag">Team science</span></div>
         </div>
-        <h3>ALISSTAIR Implementation — UCLA STATS 10</h3>
-      </a>
+      </article>
+      <article class="card">
+        <div class="card-thumb contain"><img src="assets/projects/rigor-v5_tiers.png" alt="" loading="lazy" /></div>
+        <div class="card-body">
+          <span class="card-kind">Industry</span>
+          <h3><a href="admissions-platform.html">Admissions data platform &amp; rigor index</a></h3>
+          <p>Dockerized ETL, record linkage, and a curricular rigor index for 34K+ U.S. high schools.</p>
+          <div class="card-foot"><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">Streamlit</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-thumb"><img src="ALISSTAIR_photo.png" alt="" loading="lazy" /></div>
+        <div class="card-body">
+          <span class="card-kind">Research</span>
+          <h3><a href="ALISSTAIR_project.html">ALISSTAIR: an LLM stats tutor</a></h3>
+          <p>An LLM teaching assistant built into UCLA’s intro statistics course for 1,600+ students.</p>
+          <div class="card-foot"><span class="tag">LLMs</span><span class="tag">Education</span><span class="tag">Evaluation</span></div>
+        </div>
+      </article>
     </div>
   </section>
 </main>
 
-<footer class="footer"><div class="container">© 2026 Max Chalekson</div></footer>
-
-<script>
-(() => {
-  const btn = document.querySelector('.menu-toggle');
-  const panel = document.getElementById('mobile-menu');
-  if (!btn || !panel) return;
-  const open = () => { document.body.classList.add('menu-open'); panel.hidden = false; btn.setAttribute('aria-expanded','true'); };
-  const close = () => { document.body.classList.remove('menu-open'); panel.hidden = true; btn.setAttribute('aria-expanded','false'); };
-  btn.addEventListener('click', () => btn.getAttribute('aria-expanded')==='true'?close():open());
-  panel.addEventListener('click', e => { if (e.target.closest('a')) close(); });
-  window.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-})();
-</script>
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Max Chalekson</span>
+    <span><a href="mailto:mchalekson@gmail.com">Email</a><a href="https://github.com/mchalekson" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/mchalekson/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+  </div>
+</footer>
 </body>
 </html>

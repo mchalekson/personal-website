@@ -1,123 +1,109 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>NICO — Multimodal Team Science at NICO</title>
-  <link rel="stylesheet" href="styles.css?v=final3">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multimodal AI for team science — Max Chalekson</title>
+  <meta name="description" content="Using multimodal AI to measure how real-world teams collaborate, at NICO and the Kellogg School of Management." />
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
-<header class="header">
-  <div class="navbar container">
-    <div class="brand"><span class="brand-badge">MC</span><small>Max Chalekson</small></div>
-
-    <nav class="navlinks">
-      <a href="index.html">Home</a>
-      <a href="projects.html">Projects</a>
+<header class="site-header">
+  <div class="container">
+    <a class="site-name" href="index.html">Max Chalekson</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
       <a href="publications.html">Publications</a>
+      <a href="cv.html">CV</a>
     </nav>
-
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span class="bars"><span></span></span>
-    </button>
-  </div>
-
-  <div id="mobile-menu" class="mobile-menu" hidden>
-    <div class="mobile-menu__sheet">
-      <div class="mobile-menu__card">
-        <nav class="mobile-menu__links">
-          <a href="index.html"><span>Home</span></a>
-          <a href="projects.html"><span>Projects</span></a>
-          <a href="publications.html"><span>Publications</span></a>
-        </nav>
-      </div>
-    </div>
   </div>
 </header>
 
 <main class="container narrow">
-  <nav class="breadcrumbs"><a href="projects.html">Projects</a> <span>/</span> NICO — Multimodal Team Science</nav>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="projects.html">Projects</a> / Multimodal AI for team science</nav>
+  <article>
+    <header class="article-head">
+      <p class="label">Research · NICO, Kellogg School of Management</p>
+      <h1>Can Multimodal AI Decode and Support How Real-World Teams Collaborate?</h1>
+      <p class="lead">
+        This ongoing project is conducted with <strong>Evey Huang</strong> at the Northwestern Institute on Complex Systems (NICO),
+        in collaboration with <strong>Matt Groh</strong> and <strong>Brian Uzzi</strong>. We use multimodal AI to decode how teams
+        actually collaborate, moving organizations from gut feelings and annual surveys to real-time, evidence-based insights about what
+        makes teams succeed or fail.
+      </p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Research Specialist</dd></div>
+        <div><dt>Timeline</dt><dd>2025 – present</dd></div>
+        <div><dt>Focus</dt><dd>Multimodal AI · Team science · Evaluation</dd></div>
+      </dl>
+    </header>
 
-  <article class="project-article">
-    <figure class="project-hero">
-      <img src="nico-photo.png" alt="NICO convergence thumbnail">
-    </figure>
+    <div class="stats">
+      <div class="stat"><b>~$1</b><span>per hour of footage, vs. hundreds in expert labor</span></div>
+      <div class="stat"><b>2,600+</b><span>hours of team interaction across three settings</span></div>
+      <div class="stat"><b>Top 10%</b><span>AI for Organizations Grand Challenge</span></div>
+    </div>
 
-    <h1>Can Multimodal AI Decode and Support How Real-World Teams Collaborate?</h1>
-    <p class="lead">
-      This ongoing project is conducted with <strong>Evey Huang</strong> at the Northwestern Institute on Complex Systems (NICO),
-      in collaboration with <strong>Matt Groh</strong> and <strong>Brian Uzzi</strong>. We use multimodal AI to decode how teams
-      actually collaborate, moving organizations from gut feelings and annual surveys to real-time, evidence-based insights about what
-      makes teams succeed or fail.
-    </p>
+    <div class="prose">
+      <h2>Project overview</h2>
+      <p>
+        Organizations often talk about psychological safety and open collaboration, but most cannot measure whether those values show up in
+        everyday meetings. Research consistently shows team failures often trace back to interpersonal dynamics rather than technical skill gaps.
+        The micro-moments that build or erode collaboration, such as ignored ideas, imbalanced speaking time, or dismissive responses, are hard
+        to observe at scale with traditional methods.
+      </p>
+      <p>
+        Conventional behavioral coding can require around ten hours of expert human annotation per hour of team interaction, which makes large-scale
+        analysis costly and slow. We treat this as both a scientific bottleneck and a systems-design opportunity.
+      </p>
 
-    <p class="muted"><em>#MULTIMODAL AI · #TEAM SCIENCE · #EVALUATION FRAMEWORK</em></p>
+      <h2>Approach and data</h2>
+      <p>
+        Our multimodal pipeline jointly analyzes video, audio, and language from real team interactions at approximately <strong>$1 per hour of footage</strong>,
+        compared with hundreds of dollars in expert labor. The system extracts behavioral signals including participation dynamics, turn-taking,
+        idea-building versus blocking behavior, and emotional trajectories across a conversation.
+      </p>
+      <p>
+        The dataset currently spans <strong>300+ hours</strong> of scientific research teams, <strong>2,000+ hours</strong> of B2B sales calls, and
+        <strong>300+ hours</strong> of entrepreneurial pitch negotiations. This breadth helps distinguish what generalizes across contexts from what is
+        context-specific.
+      </p>
 
-    <h2>Project overview</h2>
-    <p>
-      Organizations often talk about psychological safety and open collaboration, but most cannot measure whether those values show up in
-      everyday meetings. Research consistently shows team failures often trace back to interpersonal dynamics rather than technical skill gaps.
-      The micro-moments that build or erode collaboration, such as ignored ideas, imbalanced speaking time, or dismissive responses, are hard
-      to observe at scale with traditional methods.
-    </p>
+      <h2>Theory, evaluation, and responsibility</h2>
+      <p>
+        The pipeline is grounded in organizational theory. We synthesized team-science research into a behavior coding framework and prompt structure
+        around validated constructs such as transactive memory, shared mental models, and Tuckman team-development stages.
+      </p>
+      <p>
+        AI annotations are benchmarked against expert human coders with systematic audits, and privacy protections are built in from the start through
+        strict access controls and team-level reporting.
+      </p>
 
-    <p>
-      Conventional behavioral coding can require around ten hours of expert human annotation per hour of team interaction, which makes large-scale
-      analysis costly and slow. We treat this as both a scientific bottleneck and a systems-design opportunity.
-    </p>
-
-    <h2>Approach and data</h2>
-    <p>
-      Our multimodal pipeline jointly analyzes video, audio, and language from real team interactions at approximately <strong>$1 per hour of footage</strong>,
-      compared with hundreds of dollars in expert labor. The system extracts behavioral signals including participation dynamics, turn-taking,
-      idea-building versus blocking behavior, and emotional trajectories across a conversation.
-    </p>
-    <p>
-      The dataset currently spans <strong>300+ hours</strong> of scientific research teams, <strong>2,000+ hours</strong> of B2B sales calls, and
-      <strong>300+ hours</strong> of entrepreneurial pitch negotiations. This breadth helps distinguish what generalizes across contexts from what is
-      context-specific.
-    </p>
-
-    <h2>Theory, evaluation, and responsibility</h2>
-    <p>
-      The pipeline is grounded in organizational theory. We synthesized team-science research into a behavior coding framework and prompt structure
-      around validated constructs such as transactive memory, shared mental models, and Tuckman team-development stages.
-    </p>
-    <p>
-      AI annotations are benchmarked against expert human coders with systematic audits, and privacy protections are built in from the start through
-      strict access controls and team-level reporting.
-    </p>
-
-    <h2>Early signals and impact</h2>
-    <p>
-      Early results show that behaviors like clarifying-question frequency and recovery speed after disagreement can predict team outcomes weeks later.
-      The long-term goal is an early-warning system that can detect collaboration fragmentation before visible project failure.
-    </p>
-
-    <p>
-      Related outputs include an <strong>in-review Point of View article</strong> for the <strong>Journal of Organizational Design</strong> (2026),
-      and recognition as a <strong>finalist (top 10% of 250+ proposals)</strong> in the <strong>AI for Organizations Grand Challenge</strong> organized
-      by Google DeepMind and Stanford HAI in 2025.
-    </p>
-
-    <p class="muted">
-      <em>Collaborators: Evey Huang, Matt Groh, Brian Uzzi, and Max Chalekson.</em>
-    </p>
-
+      <h2>Early signals and impact</h2>
+      <p>
+        Early results show that behaviors like clarifying-question frequency and recovery speed after disagreement can predict team outcomes weeks later.
+        The long-term goal is an early-warning system that can detect collaboration fragmentation before visible project failure.
+      </p>
+      <p>
+        Related outputs include an <strong>in-review Point of View article</strong> for the <strong>Journal of Organizational Design</strong> (2026),
+        and recognition as a <strong>finalist (top 10% of 250+ proposals)</strong> in the <strong>AI for Organizations Grand Challenge</strong> organized
+        by Google DeepMind and Stanford HAI in 2025. See the <a href="publications.html">publications page</a> for papers from this work.
+      </p>
+      <p class="muted"><em>Collaborators: Evey Huang, Matt Groh, Brian Uzzi, and Max Chalekson.</em></p>
+    </div>
   </article>
 </main>
 
-<footer class="footer"><div class="container">© 2026 Max Chalekson</div></footer>
-
-<script>
-(() => {
-  const btn = document.querySelector('.menu-toggle'); const panel = document.getElementById('mobile-menu');
-  if (!btn || !panel) return;
-  const open = () => { document.body.classList.add('menu-open'); panel.hidden=false; btn.setAttribute('aria-expanded','true'); };
-  const close = () => { document.body.classList.remove('menu-open'); panel.hidden=true; btn.setAttribute('aria-expanded','false'); };
-  btn.addEventListener('click', () => btn.getAttribute('aria-expanded')==='true'?close():open());
-  panel.addEventListener('click', e => { if (e.target.closest('a')) close(); });
-  window.addEventListener('keydown', e => { if (e.key==='Escape') close(); });
-})();
-</script>
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Max Chalekson</span>
+    <span><a href="mailto:mchalekson@gmail.com">Email</a><a href="https://github.com/mchalekson" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/mchalekson/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+  </div>
+</footer>
 </body>
 </html>

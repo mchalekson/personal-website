@@ -1,92 +1,68 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Publications — Max Chalekson</title>
-  <link rel="stylesheet" href="styles.css?v=final3">
+  <meta name="description" content="Papers, works in progress, and talks by Max Chalekson." />
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
-<header class="header">
-  <div class="navbar container">
-    <div class="brand"><span class="brand-badge">MC</span><small>Max Chalekson</small></div>
-
-    <!-- Desktop nav -->
-    <nav class="navlinks">
-      <a href="index.html">Home</a>
+<header class="site-header">
+  <div class="container">
+    <a class="site-name" href="index.html">Max Chalekson</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">About</a>
       <a href="projects.html">Projects</a>
-      <a class="active" href="publications.html">Publications</a>
+      <a href="publications.html" aria-current="page">Publications</a>
+      <a href="cv.html">CV</a>
     </nav>
-
-    <!-- Mobile hamburger -->
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span class="bars"><span></span></span>
-    </button>
-  </div>
-
-  <!-- Mobile sheet -->
-  <div id="mobile-menu" class="mobile-menu" hidden>
-    <div class="mobile-menu__sheet">
-      <div class="mobile-menu__card">
-        <nav class="mobile-menu__links">
-          <a href="index.html"><span>Home</span></a>
-          <a href="projects.html"><span>Projects</span></a>
-          <a href="publications.html"><span>Publications</span></a>
-        </nav>
-      </div>
-    </div>
   </div>
 </header>
 
 <main class="container narrow">
-  <h1 class="headline" style="font-size:40px;margin:28px 0;">Publications</h1>
+  <div class="page-head">
+    <h1>Publications</h1>
+  </div>
 
-  <!-- Work in progress / preprints -->
-  <section style="margin-top:28px">
-    <h2 class="eyebrow" style="letter-spacing:.18em;margin:0 0 10px">Preprints & Work in Progress</h2>
-    <ol style="padding-left:18px; margin:0">
-      <li style="margin:10px 0">
-        Huang, E., Grey, A., <strong>Chalekson, M.</strong>, Uzzi, B., Groh, M. Measuring Catch and Toss and Its Impact on Entrepreneurial Pitching. [Submitted] to <em>Organization Science</em> Special Issue: AI-Enabled Frontiers in Organizational Science.
+  <section class="block" aria-labelledby="wip-h">
+    <h2 id="wip-h">Papers &amp; works in progress</h2>
+    <ol class="pubs">
+      <li>
+        <p class="cite">Huang, E., Grey, A., <strong>Chalekson, M.</strong>, Uzzi, B., Groh, M. Measuring Catch and Toss and Its Impact on Entrepreneurial Pitching. [Submitted] to <em>Organization Science</em> Special Issue: AI-Enabled Frontiers in Organizational Science.</p>
+        <span class="status">Submitted</span>
       </li>
-      <li style="margin:10px 0">
-        Huang, E., <strong>Chalekson, M.</strong>, Groh, M., Abrams, D., Uzzi, B. Multimodal AI for Large-Scale Scientific Team Behavior Analysis. In preparation to submit to <em>Nature Machine Intelligence</em>.
+      <li>
+        <p class="cite">Huang, E., <strong>Chalekson, M.</strong>, Groh, M., Abrams, D., Uzzi, B. Multimodal AI for Large-Scale Scientific Team Behavior Analysis. In preparation to submit to <em>Nature Machine Intelligence</em>.</p>
+        <span class="status">In preparation</span>
       </li>
     </ol>
   </section>
 
-  <!-- Talks -->
-  <section style="margin-top:28px">
-    <h2 class="eyebrow" style="letter-spacing:.18em;margin:0 0 10px">Talks & Presentations</h2>
-    <ol style="padding-left:18px; margin:0">
-      <li style="margin:10px 0">
-        Mireles, I., Lee, C., <strong>Chalekson, M.</strong>, Maierhofer, T. ALISSTAIR – Your Friendly Neighborhood Stats Assistant. [Public lecture] at Exploring Your Universe, University of California, Los Angeles (UCLA), Los Angeles, CA (2025, November 2).
+  <section class="block" aria-labelledby="talks-h">
+    <h2 id="talks-h">Talks &amp; presentations</h2>
+    <ol class="pubs">
+      <li>
+        <p class="cite">Mireles, I., Lee, C., <strong>Chalekson, M.</strong>, Maierhofer, T. ALISSTAIR – Your Friendly Neighborhood Stats Assistant. [Public lecture] at Exploring Your Universe, University of California, Los Angeles (UCLA), Los Angeles, CA (2025, November 2).</p>
+        <span class="status">Public lecture</span>
       </li>
-      <li style="margin:10px 0">
-        Mireles, I., <strong>Chalekson, M.</strong>, Maierhofer, T. Introducing ALISSTAIR – Artificial Language Intelligence System for Statistical Teaching Aid and Individualized Response. [Invited talk] at Statistics Seminar, Texas State University, San Marcos, TX (2024, October).
+      <li>
+        <p class="cite">Mireles, I., <strong>Chalekson, M.</strong>, Maierhofer, T. Introducing ALISSTAIR – Artificial Language Intelligence System for Statistical Teaching Aid and Individualized Response. [Invited talk] at Statistics Seminar, Texas State University, San Marcos, TX (2024, October).</p>
+        <span class="status">Invited talk</span>
       </li>
     </ol>
   </section>
-
 </main>
 
-<footer class="footer"><div class="container">© 2026 Max Chalekson</div></footer>
-
-<script>
-(() => {
-  const btn = document.querySelector('.menu-toggle');
-  const panel = document.getElementById('mobile-menu');
-  if (!btn || !panel) return;
-
-  const open = () => { document.body.classList.add('menu-open'); panel.hidden = false; btn.setAttribute('aria-expanded','true'); };
-  const close = () => { document.body.classList.remove('menu-open'); panel.hidden = true; btn.setAttribute('aria-expanded','false'); };
-
-  btn.addEventListener('click', () => {
-    const expanded = btn.getAttribute('aria-expanded') === 'true';
-    expanded ? close() : open();
-  });
-
-  panel.addEventListener('click', e => { if (e.target.closest('a')) close(); });
-  window.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-})();
-</script>
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Max Chalekson</span>
+    <span><a href="mailto:mchalekson@gmail.com">Email</a><a href="https://github.com/mchalekson" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/mchalekson/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+  </div>
+</footer>
 </body>
 </html>
