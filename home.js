@@ -11,7 +11,7 @@
   if (hero && canvas && canvas.getContext) {
     const ctx = canvas.getContext('2d');
     const css = getComputedStyle(document.documentElement);
-    const accent = css.getPropertyValue('--accent').trim() || '#4e2a84';
+    const accent = css.getPropertyValue('--accent').trim() || '#005288';
     let w = 0, h = 0, nodes = [], raf = 0, visible = true;
     const mouse = { x: -9999, y: -9999 };
     const LINK = 140, MOUSE_LINK = 190;
