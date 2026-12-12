@@ -4,8 +4,8 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Network background ----------
-     Drifting nodes link to neighbours within reach; the cursor acts as a node
-     that pulls in nearby links, a nod to the idea-linking (linkography) work. */
+     Drifting nodes link to neighbours within reach (a nod to the linkography work).
+     Purely ambient: it does not react to the cursor. */
   const hero = document.querySelector('.home-hero');
   const canvas = document.querySelector('.net-canvas');
   if (hero && canvas && canvas.getContext) {
@@ -13,8 +13,7 @@
     const css = getComputedStyle(document.documentElement);
     const accent = css.getPropertyValue('--accent').trim() || '#005288';
     let w = 0, h = 0, nodes = [], raf = 0, visible = true;
-    const mouse = { x: -9999, y: -9999 };
-    const LINK = 140, MOUSE_LINK = 190;
+    const LINK = 140;
 
     const rgba = (hex, a) => {
       const m = hex.replace('#', '');
@@ -55,28 +54,13 @@
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
-        const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-        if (dm < MOUSE_LINK) {
-          ctx.strokeStyle = rgba(accent, 0.5 * (1 - dm / MOUSE_LINK));
-          ctx.lineWidth = 1.2;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
-          if (!reduceMotion) { a.x += (mouse.x - a.x) * 0.004; a.y += (mouse.y - a.y) * 0.004; }
-        }
       }
       for (const n of nodes) {
-        const near = Math.hypot(n.x - mouse.x, n.y - mouse.y) < MOUSE_LINK;
-        ctx.fillStyle = rgba(accent, near ? 0.85 : 0.45);
-        ctx.beginPath(); ctx.arc(n.x, n.y, near ? n.r + 1 : n.r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = rgba(accent, 0.45);
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
       }
       if (!reduceMotion && visible) raf = requestAnimationFrame(draw);
     };
-
-    hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
-      if (reduceMotion) draw();
-    });
-    hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; if (reduceMotion) draw(); });
 
     // Only animate while the hero is on screen.
     new IntersectionObserver(([entry]) => {
